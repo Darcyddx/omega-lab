@@ -1,28 +1,30 @@
-# Zhang Lab · UW–Madison
+# OMEGA Lab · UW–Madison
 
-Website for the lab of [Prof. Jiawei Zhang](https://jwzhang.netlify.app/), Department of Computer Sciences, University of Wisconsin–Madison.
+**O**ptimization for **M**achine learning & **E**fficient **G**eneralizable **A**I
 
-**Live:** https://darcyddx.github.io/zhang-lab/
+Website for OMEGA Lab, led by [Prof. Jiawei Zhang](https://jwzhang.netlify.app/), Department of Computer Sciences, University of Wisconsin–Madison.
 
-## Design: "Loss Landscape"
+**Live:** https://darcyddx.github.io/omega-lab/
 
-The lab works on optimization, generative models and decision-making, so the whole site speaks the visual language of optimization:
+## Design
 
-- **Hero:** a live loss surface drawn with marching-squares contours. Optimizers (SGD, Momentum, Adam) descend into minima on their own. Click anywhere to release all three from the same point and watch them race. The cursor shows `f(x)`, `‖∇f‖` and the descent direction.
-- **Sections as iterates:** `x₀ Research → x₁ People → x₂ Publications → x₃ News → x* Join`.
-- **Convergence rail:** on wide screens, scroll progress is plotted as a loss curve in the left margin. Click it to jump.
-- **Research visuals:** primal–dual iterates on a polytope, reverse diffusion (noise → swiss roll / ∇ / two moons), and energy packets flowing through a power network.
-- **Contour avatars:** each member gets a unique, seeded mini-landscape as a placeholder portrait.
-- **x\* finale:** particles spiral into an attractor.
-- UW badger red on ink or cream, light and dark themes, set in Fraunces, Inter and JetBrains Mono. Honors `prefers-reduced-motion`.
+A clean, light academic layout with UW–Madison red (`#c5050c`) as the single accent color.
+
+- **UW elements:** a red University of Wisconsin–Madison global bar, the Red Hat Display / Red Hat Text typefaces from the UW brand, Badger red throughout, and an "On, Wisconsin!" join section.
+- **Logo:** a white Ω in a red rounded square (`assets/img/mark.svg`), also used as the favicon.
+- **Hero:** the acronym with its initials in red, over faint loss-landscape contours with dashed descent paths into each minimum.
+- **Sections:** Research (three topic cards), Latest News (scrollable timeline), Team (circular portraits), and Join Us. A Selected Publications section (cards with award chips and link pills) and a Collaborators & Visitors group are commented out in `index.html` until their content is ready.
+- Responsive down to phone width; honors `prefers-reduced-motion`.
+
+Student entries are placeholders for now.
 
 ## Structure
 
 ```
-index.html          page markup (content placeholders for now)
-assets/css/style.css  theme tokens, layout, responsive rules
-assets/js/main.js     all canvas visuals & interactions (no dependencies)
-assets/img/mark.svg   logo / favicon
+index.html             page markup
+assets/css/style.css   styles and responsive rules
+assets/js/main.js      menu, scroll reveal, hero contours (no dependencies)
+assets/img/            logo and photos
 ```
 
 No build step. Serve locally with:

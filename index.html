@@ -1,301 +1,260 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" class="no-js">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zhang Lab · UW–Madison</title>
-  <meta name="description" content="Zhang Lab at the University of Wisconsin–Madison: optimization, generative AI, and decision-making.">
-  <meta name="theme-color" content="#0b0d12">
-  <link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script>
-    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OMEGA Lab | UW–Madison</title>
+  <meta name="description" content="OMEGA Lab — Optimization for Machine learning & Efficient Generalizable AI, Department of Computer Sciences, University of Wisconsin–Madison. Led by Prof. Jiawei Zhang." />
+  <meta name="theme-color" content="#c5050c" />
+  <link rel="icon" href="assets/img/mark.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800;900&family=Red+Hat+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
 
-  <!-- ───────────── Navigation ───────────── -->
-  <header class="nav" id="nav">
-    <a class="brand" href="#top" aria-label="Zhang Lab home">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-        <ellipse cx="16" cy="16" rx="14" ry="10" />
-        <ellipse cx="16" cy="16" rx="9" ry="6" />
-        <ellipse cx="16" cy="16" rx="4" ry="2.6" />
-        <path class="brand-path" d="M3 4 L9 9 L12 12.5 L14.5 14.6 L16 16" />
-        <circle class="brand-dot" cx="16" cy="16" r="1.8" />
-      </svg>
-      <span class="brand-name">Zhang<span>Lab</span></span>
-    </a>
-    <nav class="nav-links" id="navLinks" aria-label="Primary">
-      <a href="#research"><i>x<sub>0</sub></i>Research</a>
-      <a href="#people"><i>x<sub>1</sub></i>People</a>
-      <a href="#publications"><i>x<sub>2</sub></i>Publications</a>
-      <a href="#news"><i>x<sub>3</sub></i>News</a>
-      <a href="#join"><i>x<sup>*</sup></i>Join</a>
-    </nav>
-    <div class="nav-tools">
-      <button class="icon-btn" id="themeToggle" aria-label="Toggle light / dark">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-      </button>
-      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+  <!-- UW global bar -->
+  <div class="uw-bar">
+    <div class="wrap uw-bar-inner">
+      <a href="https://www.wisc.edu/" class="uw-name">University of Wisconsin–Madison</a>
+      <a href="https://www.cs.wisc.edu/" class="uw-dept">Department of Computer Sciences</a>
+    </div>
+  </div>
+
+  <header class="nav" id="top">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand" aria-label="OMEGA Lab home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="currentColor" />
+          <path d="M13 49h11v-4.6a16 16 0 1 1 16 0V49h11" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">OMEGA<b>LAB</b></span>
+          <span class="brand-sub">UW–Madison</span>
+        </span>
+      </a>
+      <nav class="links" id="links" aria-label="Main">
+        <a href="https://jwzhang.netlify.app/">Jiawei Zhang</a>
+        <a href="#research">Research</a>
+        <a href="#news">News</a>
+        <!-- <a href="#publications">Publications</a> -->
+        <a href="#team">Team</a>
+        <a href="#join" class="btn btn-red btn-sm">Join Us</a>
+      </nav>
+      <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">
+        <span></span><span></span>
       </button>
     </div>
   </header>
 
-  <main id="top">
-
-    <!-- ───────────── Hero: live loss landscape ───────────── -->
-    <section class="hero" id="hero">
-      <canvas id="landscape" aria-hidden="true"></canvas>
-      <div class="hero-veil" aria-hidden="true"></div>
-
-      <div class="hero-inner">
-        <p class="eyebrow"><span class="pulse"></span>Computer Sciences · University of Wisconsin–Madison</p>
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <svg class="hero-contours" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="contours"></svg>
+      <div class="wrap hero-inner">
+        <a href="#join" class="announce">
+          <span class="announce-tag">Open</span>
+          <span>Now recruiting PhD students<span class="hide-sm"> &amp; interns</span></span>
+          <span class="announce-arrow">→</span>
+        </a>
         <h1 class="hero-title">
-          Finding the <em>descent</em><br>
-          direction for<br>
-          <span class="outline">intelligent</span> systems.
+          <span class="omega-glyph" aria-hidden="true">Ω</span><span class="red">OMEGA</span> Lab
         </h1>
-        <p class="hero-eq" aria-label="minimize f of x over x in X, subject to g of x less than or equal to zero">
-          <span class="op">min</span><sub>x∈𝒳</sub>&ensp;f(x)&emsp;<span class="st">s.t.</span>&ensp;g(x) ≤ 0
+        <p class="hero-acronym">
+          <b>O</b>ptimization for <b>M</b>achine learning<br class="br-md" />
+          &amp; <b>E</b>fficient <b>G</b>eneralizable <b>A</b>I
         </p>
-        <p class="hero-sub">
-          Placeholder lede — one or two sentences about the lab's mission: provably efficient optimization
-          for training and inference of generative models, and for decisions in real-world engineered systems.
+        <p class="hero-lede">
+          We build the optimization theory and algorithms that make modern AI
+          efficient, reliable, and generalizable, from training large models to
+          solving problems in science and engineering.
         </p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#research">Explore research <span aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="#join">Join the lab</a>
+          <a href="#join" class="btn btn-red">Join Us</a>
+          <!-- <a href="#publications" class="btn btn-ghost">Publications</a> -->
+          <a href="#news" class="btn btn-ghost">Latest News</a>
         </div>
       </div>
-
-      <aside class="hero-legend" aria-label="Optimizer legend">
-        <p class="legend-hint"><span class="kbd">click</span> the landscape to release optimizers</p>
-        <ul>
-          <li><span class="sw sw-sgd"></span>SGD</li>
-          <li><span class="sw sw-mom"></span>Momentum</li>
-          <li><span class="sw sw-adam"></span>Adam</li>
-        </ul>
-        <p class="legend-stat mono" id="heroStat">minima found · 0</p>
-      </aside>
-
-      <a class="scroll-cue" href="#research" aria-label="Scroll to research">
-        <span class="mono">∇</span>
-      </a>
+      <div class="hero-glow" aria-hidden="true"></div>
     </section>
 
-    <!-- ───────────── x0 · Research ───────────── -->
-    <section class="section" id="research" data-label="research">
-      <header class="sec-head reveal">
-        <span class="iter">x<sub>0</sub></span>
-        <div>
-          <h2>Research</h2>
-          <p class="sec-kicker">Three directions, one language: optimization.</p>
+    <!-- Research -->
+    <section class="section" id="research">
+      <div class="wrap">
+        <h2 class="section-title">Research</h2>
+        <p class="section-sub">Three threads that run through our work.</p>
+        <div class="cards-3">
+          <article class="r-card reveal">
+            <div class="r-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><ellipse cx="24" cy="26" rx="19" ry="13" /><ellipse cx="24" cy="26" rx="12" ry="8" /><ellipse cx="24" cy="26" rx="5" ry="3.4" /><path class="path" d="M6 9 C14 12 13 20 18 22 S22 25 24 26" /><circle class="dot" cx="24" cy="26" r="2.4" /></svg>
+            </div>
+            <span class="r-num">01</span>
+            <h3>Optimization Theory &amp; Algorithms</h3>
+            <p>Provably convergent and scalable methods for nonconvex, constrained, and minimax problems that arise across machine learning.</p>
+          </article>
+          <article class="r-card reveal">
+            <div class="r-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><rect x="6" y="30" width="7" height="12" rx="2" /><rect x="17" y="22" width="7" height="20" rx="2" /><rect x="28" y="14" width="7" height="28" rx="2" /><path class="path" d="M6 18 L18 10 L28 12 L42 5" /><circle class="dot" cx="42" cy="5" r="2.4" /></svg>
+            </div>
+            <span class="r-num">02</span>
+            <h3>Efficient &amp; Reliable LLMs and Generative Models</h3>
+            <p>Training and inference for large language models and generative models that are efficient, reliable, and generalize beyond their data.</p>
+          </article>
+          <article class="r-card reveal">
+            <div class="r-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><circle cx="10" cy="12" r="4" /><circle cx="38" cy="12" r="4" /><circle cx="24" cy="38" r="4" /><circle cx="24" cy="22" r="4" /><path d="M13.5 14 L20.5 20 M34.5 14 L27.5 20 M24 26 L24 34" /><path class="path" d="M6 42 Q24 30 42 42" /></svg>
+            </div>
+            <span class="r-num">03</span>
+            <h3>Optimization &amp; AI for Science and Engineering</h3>
+            <p>Bringing optimization and learning to real systems, such as power and energy networks, scientific computing, and engineering design.</p>
+          </article>
         </div>
-      </header>
-
-      <div class="themes">
-        <article class="theme reveal" style="--hue: var(--red)">
-          <div class="theme-vis"><canvas data-vis="primaldual" aria-hidden="true"></canvas><span class="vis-tag mono">primal–dual iterates</span></div>
-          <div class="theme-body">
-            <p class="theme-kicker mono">Theme I</p>
-            <h3>Large-scale optimization</h3>
-            <p>Placeholder description. Efficient, scalable and robust algorithms for LLM training, constrained and bilevel problems.</p>
-            <ul class="tags"><li>LLM training</li><li>Constrained</li><li>Bilevel</li><li>Minimax</li></ul>
-          </div>
-        </article>
-
-        <article class="theme reveal" style="--hue: var(--gold)">
-          <div class="theme-vis"><canvas data-vis="diffusion" aria-hidden="true"></canvas><span class="vis-tag mono">reverse diffusion · t → 0</span></div>
-          <div class="theme-body">
-            <p class="theme-kicker mono">Theme II</p>
-            <h3>Foundations of generative models</h3>
-            <p>Placeholder description. Theory and algorithms for LLMs and diffusion models: efficient and reliable training and inference.</p>
-            <ul class="tags"><li>LLMs</li><li>Diffusion</li><li>RLHF</li><li>Decoding</li></ul>
-          </div>
-        </article>
-
-        <article class="theme reveal" style="--hue: var(--teal)">
-          <div class="theme-vis"><canvas data-vis="grid" aria-hidden="true"></canvas><span class="vis-tag mono">network flow · energy</span></div>
-          <div class="theme-body">
-            <p class="theme-kicker mono">Theme III</p>
-            <h3>Decisions for engineered systems</h3>
-            <p>Placeholder description. Optimization and decision-making for energy systems and communication networks.</p>
-            <ul class="tags"><li>Energy</li><li>Communication</li><li>Offline RL</li></ul>
-          </div>
-        </article>
       </div>
     </section>
 
-    <!-- ───────────── x1 · People ───────────── -->
-    <section class="section" id="people" data-label="people">
-      <header class="sec-head reveal">
-        <span class="iter">x<sub>1</sub></span>
-        <div>
-          <h2>People</h2>
-          <p class="sec-kicker">Mathematicians who code, and coders who prove.</p>
-        </div>
-      </header>
-
-      <article class="pi reveal">
-        <div class="pi-portrait">
-          <svg class="pi-rings" viewBox="0 0 300 300" aria-hidden="true">
-            <ellipse cx="150" cy="150" rx="146" ry="128"/>
-            <ellipse cx="150" cy="150" rx="128" ry="112"/>
-            <ellipse cx="150" cy="150" rx="110" ry="97"/>
-            <circle class="pi-orbit" cx="150" cy="150" r="138"/>
-          </svg>
-          <div class="pi-photo"><span>JZ</span></div>
-        </div>
-        <div class="pi-body">
-          <p class="mono role">Principal Investigator</p>
-          <h3>Jiawei Zhang</h3>
-          <p class="pi-title">Assistant Professor, Computer Sciences</p>
-          <p class="placeholder-text">Placeholder for a short biography: training, prior appointments, honors and service.</p>
-          <ol class="trajectory">
-            <li class="now"><span>UW–Madison</span><small>Assistant Professor</small></li>
-            <li><span>MIT · LIDS</span><small>Postdoc</small></li>
-            <li><span>CUHK-Shenzhen</span><small>Ph.D.</small></li>
-            <li><span>USTC</span><small>B.Sc.</small></li>
+    <!-- News -->
+    <section class="section section-soft" id="news">
+      <div class="wrap">
+        <h2 class="section-title">Latest News</h2>
+        <div class="news-card reveal">
+          <ol class="timeline">
+            <li><time>DECEMBER 2026</time><p>Six papers accepted to <b>ICLR 2027</b>: <em>Dobb: Shard-Local Preconditioning in Block-Diagonal Eigenbases</em>, <em>Adaptive Transfer of Representational Signatures for LLM Reliability Detection</em>, <em>Broadcast, Reinforce, Repeat: Attention Dynamics Behind Repetition Collapse in Diffusion Language Model Forecasting</em>, <em>An Optimization Framework for Denoising Generation</em>, <em>Two Vectors Replace In-Context Demos: Structured Task Adaptation via Embeddings</em>, and <em>MemFlow: Learning Compact Soft Memory for Long-Context Personalization via On-Policy Optimization</em>.</p></li>
+            <li><time>NOVEMBER 2026</time><p>Welcome to the new <b>OMEGA Lab</b> website!</p></li>
+            <li><time>SEPTEMBER 2026</time><p>Three papers accepted to <b>NeurIPS 2026</b>: <em>Free Draft-and-Verification: Toward Lossless Parallel Decoding for Diffusion LLMs</em>, <em>SAGE: Mitigating Long-Horizon Reasoning Biases via Topological Guidance</em>, and <em>From Likelihood Convergence to Parameter Convergence in POMDPs</em>.</p></li>
+            <li><time>SEPTEMBER 2026</time><p>Our TMLR paper <em>On the Convergence Analysis of Muon</em> is selected for presentation at <b>NeurIPS 2026</b> (Journal-to-Conference Track).</p></li>
+            <li><time>AUGUST 2026</time><p><em>Understanding Why Language Models Hallucinate: Testing Reasoning Against Priors</em> is accepted to <b>Findings of EMNLP 2026</b>.</p></li>
+            <li><time>FEBRUARY 2026</time><p><em>Smoothing the Score Function to Enhance Generalization in Diffusion Models</em> is accepted to <b>CVPR 2026</b>.</p></li>
+            <li><time>JANUARY 2026</time><p>Two papers accepted to <b>ICLR 2026</b>: <em>Beyond RLHF and NLHF: Population-Proportional Alignment under an Axiomatic Framework</em> and <em>Reducing Contextual Stochastic Bilevel Optimization via Structured Function Approximation</em>.</p></li>
+            <li><time>JANUARY 2026</time><p><em>MLorc: Momentum Low-rank Compression for Memory Efficient LLM Adaptation</em> is accepted to <b>AISTATS 2026</b>.</p></li>
+            <li><time>OCTOBER 2025</time><p>Slides on optimal first-order methods for stochastic constrained optimization, a theoretical analysis of GRPO through adaptive gradient methods, and lossless, efficient inference for diffusion language models are now <a href="https://jwzhang.netlify.app/">available</a>.</p></li>
+            <li><time>SEPTEMBER 2025</time><p><em>A Single-Loop First-Order Algorithm for Linearly Constrained Bilevel Optimization</em> is accepted to <b>NeurIPS 2025</b>.</p></li>
+            <li><time>MAY 2025</time><p>Congratulations to undergraduate intern <b>Ruichuan Huang</b> on a <b>Spotlight at ICML 2025</b> with his very first submission, <em>Stochastic Smoothed Primal-Dual Algorithms for Nonconvex Optimization with Linear Inequality Constraints</em>!</p></li>
+            <li><time>MAY 2025</time><p><em>Addressing Misspecification in Contextual Optimization</em> is accepted to <b>ICML 2025</b>.</p></li>
+            <li><time>MAY 2024</time><p>Prof. Jiawei Zhang will join the Department of Computer Sciences at the <b>University of Wisconsin–Madison</b> as a tenure-track assistant professor.</p></li>
           </ol>
-          <div class="pi-links">
-            <a href="#" class="chip-link">Homepage ↗</a>
-            <a href="#" class="chip-link">Scholar ↗</a>
-            <a href="#" class="chip-link">CV ↗</a>
-          </div>
         </div>
-      </article>
-
-      <div class="members">
-        <article class="member reveal"><div class="avatar" data-seed="3"></div><h4>Member Name</h4><p class="mono">PhD Student</p><p class="interest">Research interest</p></article>
-        <article class="member reveal"><div class="avatar" data-seed="7"></div><h4>Member Name</h4><p class="mono">PhD Student</p><p class="interest">Research interest</p></article>
-        <article class="member reveal"><div class="avatar" data-seed="11"></div><h4>Member Name</h4><p class="mono">Undergraduate</p><p class="interest">Research interest</p></article>
-        <a class="member member-open reveal" href="#join"><div class="avatar avatar-open">+</div><h4>You?</h4><p class="mono">We're hiring</p><p class="interest">PhD · Undergrad · Visitors</p></a>
       </div>
     </section>
 
-    <!-- ───────────── x2 · Publications ───────────── -->
-    <section class="section" id="publications" data-label="publications">
-      <header class="sec-head reveal">
-        <span class="iter">x<sub>2</sub></span>
+    <!-- Publications: hidden for now, will be added later
+    <section class="section" id="publications">
+      <div class="wrap">
+        <h2 class="section-title">Selected Publications</h2>
+        <p class="section-sub">* equal contribution &nbsp;·&nbsp; full list on <a href="https://scholar.google.com/citations?hl=en&amp;user=3q47--kAAAAJ">Google Scholar</a></p>
+
+        <div class="pub-year">2026</div>
+        <article class="pub reveal">
+          <h3>Paper Title Placeholder: A Scalable Method for Efficient Training</h3>
+          <p class="authors">Student A*, Student B*, Collaborator C, <b>Jiawei Zhang</b></p>
+          <p class="venue">Venue 2026</p>
+          <div class="chips"><span class="chip chip-gold">★ Oral (Top 1%)</span></div>
+          <div class="pub-links"><a href="#">PDF</a><a href="#">Code</a><a href="#">arXiv</a><a href="#">BibTeX</a></div>
+        </article>
+        <article class="pub reveal">
+          <h3>Another Paper Title on Reliable and Generalizable Generative Models</h3>
+          <p class="authors">Student B, Student D, <b>Jiawei Zhang</b></p>
+          <p class="venue">Venue 2026</p>
+          <div class="chips"><span class="chip chip-gold">★ Best Paper Award at Workshop 2026</span></div>
+          <div class="pub-links"><a href="#">PDF</a><a href="#">Code</a><a href="#">BibTeX</a></div>
+        </article>
+
+        <div class="pub-year">2025</div>
+        <article class="pub reveal">
+          <h3>A Primal–Dual Framework for Constrained Nonconvex Optimization</h3>
+          <p class="authors">Collaborator E, <b>Jiawei Zhang</b></p>
+          <p class="venue">Journal 2025</p>
+          <div class="pub-links"><a href="#">PDF</a><a href="#">arXiv</a><a href="#">BibTeX</a></div>
+        </article>
+        <article class="pub reveal">
+          <h3>Learning to Optimize for Science and Engineering Systems</h3>
+          <p class="authors">Student A, Collaborator F, <b>Jiawei Zhang</b></p>
+          <p class="venue">Venue 2025</p>
+          <div class="chips"><span class="chip">Spotlight</span></div>
+          <div class="pub-links"><a href="#">PDF</a><a href="#">Code</a><a href="#">BibTeX</a></div>
+        </article>
+      </div>
+    </section>
+    -->
+
+    <!-- Team -->
+    <section class="section section-soft" id="team">
+      <div class="wrap">
+        <h2 class="section-title">Team</h2>
+
+        <h3 class="team-group">Principal Investigator</h3>
+        <div class="team-box reveal">
+          <a class="person person-pi" href="https://jwzhang.netlify.app/">
+            <img src="assets/img/jiawei.jpg" alt="Jiawei Zhang" width="160" height="160" loading="lazy" />
+            <span class="p-name">Jiawei Zhang</span>
+            <span class="p-role">Assistant Professor, Computer Sciences</span>
+          </a>
+        </div>
+
+        <h3 class="team-group">PhD Students</h3>
+        <div class="team-box team-grid reveal">
+          <div class="person"><span class="ph" data-i="WC"></span><span class="p-name">Wenxi Cai</span></div>
+          <a class="person" href="https://kchen429.github.io/keranchen.github.io/"><span class="ph" data-i="KC"></span><span class="p-name">Keran Chen</span><span class="p-role">Co-advised with Prof. Kirthevasan Kandasamy</span></a>
+          <a class="person" href="https://darcyddx.github.io/"><span class="ph" data-i="XD"></span><span class="p-name">Xi Ding</span></a>
+          <div class="person"><span class="ph" data-i="MD"></span><span class="p-name">Mengxuan Dong</span></div>
+          <a class="person" href="https://shiyukfong.github.io/"><span class="ph" data-i="SF"></span><span class="p-name">Shi-Yuk Fong</span></a>
+          <a class="person" href="https://cychomatica.github.io/"><span class="ph" data-i="SW"></span><span class="p-name">Shutong Wu</span></a>
+          <a class="person" href="https://caitlyn-yin.github.io/"><span class="ph" data-i="HY"></span><span class="p-name">Heqi Yin</span></a>
+          <a class="person" href="https://www.xinyuzhou.me/"><span class="ph" data-i="XZ"></span><span class="p-name">Xinyu Zhou</span><span class="p-role">Co-advised with Prof. Stephen Wright</span></a>
+          <a class="person person-open" href="#join"><span class="ph ph-open">+</span><span class="p-name">You?</span><span class="p-role">We are hiring</span></a>
+        </div>
+
+        <!-- Collaborators & Visitors: hidden for now
+        <h3 class="team-group">Collaborators &amp; Visitors</h3>
+        <div class="team-box team-grid reveal">
+          <div class="person"><span class="ph" data-i="D"></span><span class="p-name">Visitor Name</span><span class="p-role">Visiting Student</span></div>
+          <div class="person"><span class="ph" data-i="E"></span><span class="p-name">Undergrad Name</span><span class="p-role">Undergraduate Researcher</span></div>
+        </div>
+        -->
+      </div>
+    </section>
+
+    <!-- Join -->
+    <section class="join" id="join">
+      <div class="wrap join-inner">
         <div>
-          <h2>Publications</h2>
-          <p class="sec-kicker">Every paper is a step along the trajectory.</p>
+          <p class="join-kicker">On, Wisconsin!</p>
+          <h2>Join OMEGA Lab</h2>
+          <p>We are looking for PhD students, interns, and undergraduate researchers who
+            enjoy optimization and machine learning, with a strong background in math
+            or strong coding skills, ideally both.</p>
         </div>
-      </header>
-
-      <div class="pub-tools reveal">
-        <div class="chips" role="tablist" aria-label="Filter by topic">
-          <button class="chip active">All</button>
-          <button class="chip" style="--c: var(--red)">Optimization</button>
-          <button class="chip" style="--c: var(--gold)">Generative AI</button>
-          <button class="chip" style="--c: var(--teal)">Decisions</button>
-          <button class="chip" style="--c: var(--violet)">Theory</button>
+        <div class="join-actions">
+          <a class="btn btn-white" href="https://jwzhang.netlify.app/#students">Prospective Students</a>
+          <a class="btn btn-outline-white" href="mailto:jzhang2924@wisc.edu">Email Prof. Zhang</a>
         </div>
-        <label class="search"><span class="mono">⌕</span><input type="search" placeholder="Search titles, authors, venues"></label>
-      </div>
-
-      <div class="pubs">
-        <div class="pub-year reveal">
-          <div class="year-mark"><span>2025</span></div>
-          <ul>
-            <li class="pub">
-              <span class="pub-dot" style="--c: var(--red)"></span>
-              <div>
-                <p class="pub-venue mono"><b>ICML</b> 2025 <em class="badge">Spotlight</em></p>
-                <h4>Placeholder paper title in a confident serif — the main contribution in a line</h4>
-                <p class="pub-authors"><u>Student Author</u>, <strong>Jiawei Zhang</strong>, Collaborator</p>
-                <p class="pub-links mono"><a href="#">arXiv</a><a href="#">PDF</a><a href="#">Code</a><button>BibTeX</button></p>
-              </div>
-            </li>
-            <li class="pub">
-              <span class="pub-dot" style="--c: var(--gold)"></span>
-              <div>
-                <p class="pub-venue mono"><b>NeurIPS</b> 2025</p>
-                <h4>Another placeholder title about generative models and efficient inference</h4>
-                <p class="pub-authors"><u>Student Author</u>, <u>Student Author</u>, <strong>Jiawei Zhang</strong></p>
-                <p class="pub-links mono"><a href="#">arXiv</a><a href="#">PDF</a><button>BibTeX</button></p>
-              </div>
-            </li>
-          </ul>
-        </div>
-        <div class="pub-year reveal">
-          <div class="year-mark"><span>2024</span></div>
-          <ul>
-            <li class="pub">
-              <span class="pub-dot" style="--c: var(--teal)"></span>
-              <div>
-                <p class="pub-venue mono"><b>SIOPT</b> 2024</p>
-                <h4>A journal paper placeholder with a long title that wraps across two lines on desktop</h4>
-                <p class="pub-authors"><strong>Jiawei Zhang</strong>, Collaborator</p>
-                <p class="pub-links mono"><a href="#">Journal</a><button>BibTeX</button></p>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ───────────── x3 · News ───────────── -->
-    <section class="section" id="news" data-label="news">
-      <header class="sec-head reveal">
-        <span class="iter">x<sub>3</sub></span>
-        <div>
-          <h2>News</h2>
-          <p class="sec-kicker">Recent iterates.</p>
-        </div>
-      </header>
-
-      <div class="news-track reveal" id="newsTrack">
-        <article class="news-card"><p class="mono date">k = 5 · Oct 2025</p><span class="news-tag" style="--c: var(--gold)">Talk</span><p>Placeholder news item: slides, talks or invited presentations.</p></article>
-        <article class="news-card"><p class="mono date">k = 4 · Jul 2025</p><span class="news-tag" style="--c: var(--red)">Award</span><p>Placeholder news item: a student award or recognition.</p></article>
-        <article class="news-card"><p class="mono date">k = 3 · May 2025</p><span class="news-tag" style="--c: var(--teal)">Paper</span><p>Placeholder news item: papers accepted at a major venue.</p></article>
-        <article class="news-card"><p class="mono date">k = 2 · 2025</p><span class="news-tag" style="--c: var(--violet)">Lab</span><p>Placeholder news item: the lab opens at UW–Madison.</p></article>
-        <article class="news-card"><p class="mono date">k = 1 · 2025</p><span class="news-tag" style="--c: var(--gold)">Service</span><p>Placeholder news item: editorial or area-chair service.</p></article>
-      </div>
-      <div class="news-nav">
-        <button class="icon-btn" data-dir="-1" aria-label="Previous news">←</button>
-        <button class="icon-btn" data-dir="1" aria-label="Next news">→</button>
-      </div>
-    </section>
-
-    <!-- ───────────── x* · Join ───────────── -->
-    <section class="section join" id="join" data-label="join · x*">
-      <canvas id="attractor" aria-hidden="true"></canvas>
-      <div class="join-inner reveal">
-        <span class="iter iter-star">x<sup>*</sup></span>
-        <h2 class="join-title">Converge<br><em>with us.</em></h2>
-        <p>Placeholder call for prospective students: strong math with good coding, or strong coding with sharp theoretical insight.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#">Get in touch <span aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="#">Prospective students</a>
-        </div>
-        <p class="coords mono">43.0715° N · 89.4066° W — Madison, Wisconsin</p>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p class="mono">© <span id="year"></span> Zhang Lab · University of Wisconsin–Madison</p>
-    <p class="mono foot-eq">‖∇f(x<sub>k</sub>)‖ → 0</p>
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="currentColor" />
+          <path d="M13 49h11v-4.6a16 16 0 1 1 16 0V49h11" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <strong>OMEGA Lab</strong>
+          <span>Department of Computer Sciences<br />University of Wisconsin–Madison</span>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://jwzhang.netlify.app/">Jiawei Zhang</a>
+        <a href="https://www.cs.wisc.edu/">UW–Madison CS</a>
+        <a href="https://scholar.google.com/citations?hl=en&amp;user=3q47--kAAAAJ">Google Scholar</a>
+      </nav>
+    </div>
+    <div class="wrap footer-base">
+      <span>© <span id="year">2026</span> OMEGA Lab · Madison, Wisconsin</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
   </footer>
-
-  <!-- Scroll-progress as a convergence curve: iteration runs down, loss runs across -->
-  <aside class="converge" id="converge" aria-hidden="true">
-    <p class="mono cv-axis">f(x<sub>k</sub>)</p>
-    <svg viewBox="0 0 48 220" preserveAspectRatio="none">
-      <path class="cv-grid" d="M0.5 0V220M0 219.5H48"/>
-      <path class="cv-curve" id="cvCurve"/>
-      <path class="cv-done" id="cvDone"/>
-      <circle class="cv-dot" id="cvDot" r="3.2"/>
-    </svg>
-    <p class="mono cv-k" id="cvK">k=000</p>
-    <p class="mono cv-sec" id="cvSec">hero</p>
-  </aside>
 
   <script src="assets/js/main.js"></script>
 </body>
